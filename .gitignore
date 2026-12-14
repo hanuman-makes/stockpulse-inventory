@@ -1,0 +1,12 @@
+backend/target/
+backend/data/
+backend/.idea/
+.idea/
+.vscode/
+.railway/
+*.mv.db
+*.trace.db
+*.log
+*.docx
+.env
+.DS_Store

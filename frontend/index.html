@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="api-base-url" content="">
+  <title>StockPulse | Digital Inventory &amp; Sales</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.143.0/build/three.module.js",
+      "three/examples/jsm/": "https://unpkg.com/three@0.143.0/examples/jsm/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261214a">
+</head>
+<body>
+  <canvas class="planet-canvas" aria-hidden="true"></canvas>
+
+  <!-- Public Landing, Uses, Pricing & Registration / Login Portal -->
+  <section class="auth-screen" id="authScreen" aria-label="Welcome, Registration and Sign in">
+    <div class="hero-scrim">
+      <header class="landing-nav">
+      <div class="landing-brand">
+        <div class="auth-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <div>
+          <strong>StockPulse</strong>
+          <span>Digital Inventory &amp; POS</span>
+        </div>
+      </div>
+
+      <nav class="landing-links" aria-label="Landing navigation">
+        <a href="#uses-section">Uses of StockPulse</a>
+        <a href="#pricing-section">Pricing &amp; Offers</a>
+        <a href="#connect-section">Connect</a>
+        <span class="badge badge-neutral" id="authHealthBadge">API: Checking...</span>
+      </nav>
+
+      <div class="landing-cta">
+        <button type="button" class="btn-ghost" id="navSignInBtn">Owner Sign In</button>
+        <button type="button" class="btn-primary" id="navRegisterBtn">Start 3-Day Free Trial</button>
+      </div>
+    </header>
+
+    <div class="landing-container">
+      <!-- Hero + Auth Split -->
+      <div class="landing-hero">
+        <div class="hero-copy">
+          <span class="hero-tag" data-reveal style="--rd: 0ms">3-Day Free Trial | Built for Retail, Electronics, Grocery, and Wholesale Shops</span>
+          <h1 data-reveal style="--rd: 60ms">Inventory Tracking, POS Billing, and Stock Audit for <em>Retail Shops</em></h1>
+          <p class="hero-sub" data-reveal style="--rd: 180ms">
+            Manage products by SKU, create customer invoices at the billing counter, update stock quantities automatically on every sale, and review daily and monthly revenue from one workspace.
+          </p>
+
+          <div class="hero-highlights" data-reveal style="--rd: 300ms">
+            <div class="highlight-item">
+              <strong>SKU Search Checkout</strong>
+              <span>Search items by SKU or name, apply discounts and tax, and print invoices.</span>
+            </div>
+            <div class="highlight-item">
+              <strong>Low-Stock Threshold Alerts</strong>
+              <span>Set minimum stock counts per product and see items that need restocking.</span>
+            </div>
+            <div class="highlight-item">
+              <strong>Stock Movement Audit Log</strong>
+              <span>Record every stock-in, stock-out, and count adjustment with user attribution.</span>
+            </div>
+            <div class="highlight-item">
+              <strong>Revenue and Valuation Reports</strong>
+              <span>Check today's sales, 14-day revenue totals, and category stock value.</span>
+            </div>
+          </div>
+
+          <div class="workflow-strip" data-reveal style="--rd: 420ms" aria-label="Workflow steps">
+            <div class="workflow-step">
+              <span class="workflow-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <rect width="32" height="32" rx="7" fill="#0f172a" stroke="rgba(96, 165, 250, 0.35)"/>
+                  <path d="M8 13l1.6-4.5h12.8L24 13v2a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-6 0 2.5 2.5 0 0 1-5 0v-2z" stroke="#60a5fa" stroke-width="1.9" stroke-linejoin="round"/>
+                  <path d="M10 17.5V24h12v-6.5" stroke="#60a5fa" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div class="workflow-label">
+                <strong>Register Shop</strong>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <span class="workflow-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <rect width="32" height="32" rx="7" fill="#0f172a" stroke="rgba(96, 165, 250, 0.35)"/>
+                  <path d="M16 7l7.5 4.2v9.6L16 25l-7.5-4.2v-9.6L16 7z" stroke="#60a5fa" stroke-width="1.9" stroke-linejoin="round"/>
+                  <path d="M8.8 11.4L16 15.5l7.2-4.1M16 15.5V25" stroke="#60a5fa" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div class="workflow-label">
+                <strong>Add SKUs</strong>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <span class="workflow-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <rect width="32" height="32" rx="7" fill="#0f172a" stroke="rgba(96, 165, 250, 0.35)"/>
+                  <path d="M10 7h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5V7z" stroke="#60a5fa" stroke-width="1.9" stroke-linejoin="round"/>
+                  <path d="M13 12h6M13 16h6" stroke="#60a5fa" stroke-width="1.9" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <div class="workflow-label">
+                <strong>Bill at POS</strong>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <span class="workflow-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <rect width="32" height="32" rx="7" fill="#0f172a" stroke="rgba(96, 165, 250, 0.35)"/>
+                  <rect x="9" y="8" width="14" height="17" rx="2" stroke="#60a5fa" stroke-width="1.9"/>
+                  <path d="M13 8V6.5h6V8" stroke="#60a5fa" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M12.5 16.5l2.2 2.2 4.8-4.8" stroke="#5df0a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div class="workflow-label">
+                <strong>Audit Stock</strong>
+              </div>
+            </div>
+
+            <div class="workflow-step">
+              <span class="workflow-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <rect width="32" height="32" rx="7" fill="#0f172a" stroke="rgba(96, 165, 250, 0.35)"/>
+                  <path d="M9 23h14" stroke="#60a5fa" stroke-width="1.9" stroke-linecap="round"/>
+                  <path d="M11.5 23v-5M16 23v-9M20.5 23v-12" stroke="#5df0a8" stroke-width="2.1" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <div class="workflow-label">
+                <strong>Reports</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabbed Register / Sign In Card -->
+        <div class="auth-card" id="authCard" data-reveal style="--rd: 180ms">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" data-auth-tab="register" role="tab" aria-selected="true">
+              Register Shop
+            </button>
+            <button type="button" class="auth-tab" data-auth-tab="login" role="tab" aria-selected="false">
+              Owner Sign In
+            </button>
+          </div>
+
+          <!-- Register Form -->
+          <form id="registerForm" class="auth-form">
+            <div class="auth-card-intro">
+              <h2>Create Your Shop Account</h2>
+              <p>Register as a shop owner to open your inventory and POS workspace.</p>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regShopName">Shop Name *</label>
+                <input type="text" id="regShopName" maxlength="120" placeholder="e.g. Sharma Supermart" required>
+              </div>
+              <div class="form-group">
+                <label for="regFullName">Owner Name *</label>
+                <input type="text" id="regFullName" maxlength="100" placeholder="e.g. Akshay Sharma" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regUsername">Username *</label>
+                <input type="text" id="regUsername" minlength="3" maxlength="50" autocomplete="username" placeholder="e.g. sharma_store" required>
+              </div>
+              <div class="form-group">
+                <label for="regEmail">Email *</label>
+                <input type="email" id="regEmail" maxlength="120" autocomplete="email" placeholder="owner@shop.com" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword">Password (min 6 characters) *</label>
+              <div class="password-input-wrap">
+                <input type="password" id="regPassword" minlength="6" maxlength="100" autocomplete="new-password" placeholder="Create a password" required>
+                <button type="button" class="password-toggle-btn" data-password-target="regPassword" aria-label="Show password" aria-pressed="false" title="Show password">
+                  <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  <svg class="eye-closed hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a21.77 21.77 0 0 1 5.06-5.94"/>
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a21.82 21.82 0 0 1-3.16 4.19"/>
+                    <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                    <line x1="2" y1="2" x2="22" y2="22"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Subscription Plan</label>
+              <input type="hidden" id="regPlan" value="TRIAL">
+              <div class="reg-plan-box" id="regPlanBox">
+                <div class="reg-plan-meta">
+                  <span class="reg-plan-status" id="regPlanStatus">3-Day Free Trial (&#8377;0 today)</span>
+                  <small id="regPlanHint">Card required. Selected plan bills after Day 3 unless cancelled.</small>
+                </div>
+                <button type="button" class="btn-secondary btn-sm" id="seePricingBtn">Or Pay Immediately</button>
+              </div>
+            </div>
+
+            <div class="trial-mandate-box" id="trialMandateSection">
+              <div class="trial-mandate-head">
+                <strong>Card Setup for 3-Day Free Trial</strong>
+                <span class="badge badge-info">&#8377;0 Today</span>
+              </div>
+              <div class="form-group">
+                <label for="trialChargePlanSelect">Auto-Bill Plan After Day 3</label>
+                <select id="trialChargePlanSelect">
+                  <option value="YEARLY">Retail Store - &#8377;2,999 / year after Day 3</option>
+                  <option value="MONTHLY">Monthly Plan - &#8377;399 / month after Day 3</option>
+                </select>
+              </div>
+              <div id="trialCardFieldMount"></div>
+              <p class="trial-mandate-note">
+                After the 3rd trial day, payment will be charged automatically to this card. Cancel anytime before Day 3 ends. Limited to 1 free trial per person.
+              </p>
+            </div>
+
+            <div class="form-group">
+              <label>Shop Location (Optional)</label>
+              <input type="hidden" id="regLocation" value="">
+              <div class="reg-plan-box" id="regLocationBox">
+                <div class="reg-plan-meta">
+                  <span class="reg-plan-status" id="regLocationStatus">Not pinned yet</span>
+                  <small>Pin your shop curb on the interactive map.</small>
+                </div>
+                <button type="button" class="btn-secondary btn-sm" id="openRegLocationBtn">Pin Location</button>
+              </div>
+            </div>
+
+            <div class="trial-mandate-box" id="regSupplierSection">
+              <div class="trial-mandate-head">
+                <strong>Retailer / Supplier Contact (Optional)</strong>
+                <span class="badge badge-neutral">Optional</span>
+              </div>
+              <div class="form-group">
+                <label for="regSupplierName">Supplier / Wholesaler Name</label>
+                <input type="text" id="regSupplierName" maxlength="120" placeholder="e.g. Metro Wholesale Distributors">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="regSupplierPhone">Supplier Phone / WhatsApp</label>
+                  <input type="text" id="regSupplierPhone" maxlength="30" placeholder="+91 98765 43210">
+                </div>
+                <div class="form-group">
+                  <label for="regSupplierEmail">Supplier Gmail</label>
+                  <input type="email" id="regSupplierEmail" maxlength="120" placeholder="orders@supplier.com">
+                </div>
+              </div>
+              <p class="trial-mandate-note">
+                Whenever any SKU drops low, StockPulse will ask you and send the required stock order to this supplier and print a resupply bill.
+              </p>
+            </div>
+
+            <p class="form-error hidden" id="registerError"></p>
+            <button type="submit" class="btn-primary btn-full" id="registerSubmitBtn">Register and Open Dashboard</button>
+            <p class="auth-guarantee">
+              3-day free trial (&#8377;0 today, auto-bills after Day 3; cancel anytime). By registering, you agree to our
+              <a href="terms.html">Terms and Conditions</a> and <a href="privacy.html">Privacy Policy</a>.
+            </p>
+          </form>
+
+          <!-- Login Form -->
+          <div id="loginPanel" class="hidden">
+            <form id="loginForm" class="auth-form">
+              <div class="auth-card-intro">
+                <h2>Owner Sign In</h2>
+                <p>Sign in with your shop username and password.</p>
+              </div>
+              <div class="form-group">
+                <label for="loginUsername">Username</label>
+                <input type="text" id="loginUsername" autocomplete="username" placeholder="Enter username" required>
+              </div>
+              <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <div class="password-input-wrap">
+                  <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Enter password" required>
+                  <button type="button" class="password-toggle-btn" data-password-target="loginPassword" aria-label="Show password" aria-pressed="false" title="Show password">
+                    <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <svg class="eye-closed hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a21.77 21.77 0 0 1 5.06-5.94"/>
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a21.82 21.82 0 0 1-3.16 4.19"/>
+                      <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+                      <line x1="2" y1="2" x2="22" y2="22"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <p class="form-error hidden" id="loginError"></p>
+              <button type="submit" class="btn-primary btn-full" id="loginSubmitBtn">Sign In to Shop</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="landing-container">
+      <!-- Uses of This Website Section -->
+      <section class="landing-section" id="uses-section">
+        <div class="section-heading">
+          <span class="section-eyebrow" data-reveal>USES OF STOCKPULSE</span>
+          <h2 data-reveal style="--rd: 80ms">Core Tools Included for Daily Shop Operations</h2>
+          <p data-reveal style="--rd: 160ms">Replace manual registers and spreadsheets with structured inventory, billing, and audit workflows.</p>
+        </div>
+
+        <div class="uses-grid">
+          <article class="use-card" data-reveal style="--rd: 0ms">
+            <div class="use-icon">01</div>
+            <h3>POS Billing and Printable Invoices</h3>
+            <p>Search items by name or SKU, add quantities to the bill, apply discounts and tax percentages, record Cash, UPI, Card, or Bank Transfer payments, and print invoices.</p>
+          </article>
+          <article class="use-card" data-reveal style="--rd: 90ms">
+            <div class="use-icon">02</div>
+            <h3>Automatic Stock Deduction</h3>
+            <p>Each completed sale deducts product stock inside a single database transaction and blocks quantities that exceed available inventory.</p>
+          </article>
+          <article class="use-card" data-reveal style="--rd: 180ms">
+            <div class="use-icon">03</div>
+            <h3>Low-Stock Reorder Alerts</h3>
+            <p>Configure a minimum stock threshold on every SKU. Items at or below that threshold appear in your dashboard watchlist and inventory audit view.</p>
+          </article>
+          <article class="use-card" data-reveal style="--rd: 270ms">
+            <div class="use-icon">04</div>
+            <h3>Stock Movement Audit Log</h3>
+            <p>Inspect the last 50 stock-in deliveries, POS sales, and manual count adjustments with previous and new quantities, reason notes, and user names.</p>
+          </article>
+          <article class="use-card" data-reveal style="--rd: 360ms">
+            <div class="use-icon">05</div>
+            <h3>Category and Inventory Valuation</h3>
+            <p>Group products into categories and review how many units and how much stock value are held in each category.</p>
+          </article>
+          <article class="use-card" data-reveal style="--rd: 450ms">
+            <div class="use-icon">06</div>
+            <h3>Sales Reports and CSV Export</h3>
+            <p>Review daily sales for the past 14 days, monthly revenue totals, date-filtered invoice history, and export products or sales to CSV files.</p>
+          </article>
+          <article class="use-card" data-reveal style="--rd: 540ms">
+            <div class="use-icon">07</div>
+            <h3>Auto-Fill Supplier Restock Cart</h3>
+            <p>Just like an online shopping cart, any product dropping to low stock is automatically added to your Restock Cart with suggested reorder quantities, plus a separate button to add new products directly into stock.</p>
+          </article>
+          <article class="use-card" data-reveal style="--rd: 630ms">
+            <div class="use-icon">08</div>
+            <h3>One-Click Vendor Order Dispatch</h3>
+            <p>Adjust quantities and click Place Order to automatically send the itemized restock list to your saved supplier on Gmail or WhatsApp, update store inventory, and print the purchase bill.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Pricing Section (Watermelon pricing-5 nested card layout + Monthly/Yearly toggle) -->
+      <section class="landing-section" id="pricing-section">
+        <div class="section-heading">
+          <span class="section-eyebrow" data-reveal>PRICING PLANS</span>
+          <h2 data-reveal style="--rd: 80ms">Monthly and Annual Plans</h2>
+          <p data-reveal style="--rd: 160ms">Switch between monthly and yearly billing. New accounts can start with a 3-day free trial (card required; payment starts after Day 3, cancel anytime).</p>
+        </div>
+
+        <div class="billing-toggle-bar" role="group" aria-label="Billing interval" data-reveal style="--rd: 180ms">
+          <button type="button" class="billing-label active" id="billMonthlyLabel" data-billing="MONTHLY">Bill Monthly</button>
+          <button type="button" class="billing-switch" id="billingSwitch" role="switch" aria-checked="true" aria-label="Toggle between monthly and yearly billing">
+            <span class="billing-thumb"></span>
+          </button>
+          <button type="button" class="billing-label" id="billYearlyLabel" data-billing="YEARLY">
+            Bill Yearly <span class="save-tag">Save 37%</span>
+          </button>
+        </div>
+
+        <div class="p5-grid" id="pricingGrid" data-reveal style="--rd: 220ms">
+          <!-- Tier 1: Starter -->
+          <article class="p5-shell">
+            <div class="p5-shell-head">
+              <div class="p5-title-row">
+                <h3>Starter Shop</h3>
+              </div>
+              <p>Essential SKU catalog and POS billing for small single-counter shops.</p>
+            </div>
+            <div class="p5-inner-card">
+              <div class="p5-price-block">
+                <div class="p5-compare" data-yearly-only>
+                  <span class="strike">&#8377;3,588/yr</span>
+                  <span class="save-tag">Save &#8377;1,339/yr</span>
+                </div>
+                <div class="p5-price-line">
+                  <strong class="p5-amount" data-monthly="299" data-yearly="2249">&#8377;2,249</strong>
+                  <span class="p5-period" data-period>/ year</span>
+                </div>
+                <span class="p5-subnote" data-yearly-only>Effective rate: &#8377;187/month billed yearly</span>
+              </div>
+
+              <ul class="p5-features">
+                <li>
+                  <svg class="p5-check" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                  <span>Product Catalog with SKU Search</span>
+                </li>
+                <li>
+                  <svg class="p5-check" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                  <span>POS Counter and Printable Invoices</span>
+                </li>
+                <li>
+                  <svg class="p5-check" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                  <span>Automatic Stock Deduction</span>
+                </li>
+                <li>
+                  <svg class="p5-check" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                  <span>Low-Stock Threshold Alerts</span>
+                </li>
+              </ul>
+
+              <button type="button" class="btn-secondary btn-full p5-cta select-plan-btn" data-tier="Starter Shop">
+                Select Starter Shop
+              </button>
+            </div>
+          </article>
+
+          <!-- Tier 2: Retail Pro (Popular / Highlighted Outer Shell) -->
+          <article class="p5-shell p5-shell-popular">
+            <div class="p5-shell-head">
+              <div class="p5-title-row">
+                <h3>Retail Store</h3>
+                <span class="p5-badge">Recommended</span>
+              </div>
+              <p>Complete inventory, stock audit trail, and daily revenue reporting.</p>
+            </div>
+            <div class="p5-inner-card">
+              <div class="p5-price-block">
+                <div class="p5-compare" data-yearly-only>
+                  <span class="strike">&#8377;4,788/yr</span>
+                  <span class="save-tag">Save &#8377;1,789/yr</span>
+                </div>
+                <div class="p5-price-line">
+                  <strong class="p5-amount" data-monthly="399" data-yearly="2999">&#8377;2,999</strong>
+                  <span class="p5-period" data-period>/ year</span>
+                </div>
+                <span class="p5-subnote" data-yearly-only>Effective rate: &#8377;249/month billed yearly</span>
+              </div>
+
+              <ul class="p5-features">
+                <li>
+                  <svg class="p5-check p5-check-popular" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                  <span>Everything in Starter Shop</span>
+                </li>
+                <li>
+                  <svg class="p5-check p5-check-popular" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                  <span>Full Stock Movement Audit Log</span>
+                </li>
+                <li>
+                  <svg class="p5-check p5-check-popular" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                  <span>14-Day and Monthly Revenue Charts</span>
+                </li>
+                <li>
+                  <svg class="p5-check p5-check-popular" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                  <span>Category Valuation and CSV Exports</span>
+                </li>
+              </ul>
+
+              <button type="button" class="btn-primary btn-full p5-cta select-plan-btn" data-tier="Retail Store">
+                Select Retail Store
+              </button>
+            </div>
+          </article>
+
+          <!-- Tier 3: Wholesale & Multi-Category -->
+          <article class="p5-shell">
+            <div class="p5-shell-head">
+              <div class="p5-title-row">
+                <h3>Wholesale &amp; Bulk</h3>
+              </div>
+              <p>Built for high-volume stores managing large catalogs and tax invoices.</p>
+            </div>
+            <div class="p5-inner-card">
+              <div class="p5-price-block">
+                <div class="p5-compare" data-yearly-only>
+                  <span class="strike">&#8377;8,388/yr</span>
+                  <span class="save-tag">Save &#8377;3,089/yr</span>
+                </div>
+                <div class="p5-price-line">
+                  <strong class="p5-amount" data-monthly="699" data-yearly="5299">&#8377;5,299</strong>
+                  <span class="p5-period" data-period>/ year</span>
+                </div>
+                <span class="p5-subnote" data-yearly-only>Effective rate: &#8377;441/month billed yearly</span>
+              </div>
+
+              <ul class="p5-features">
+                <li>
+                  <svg class="p5-check" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                  <span>Everything in Retail Store</span>
+                </li>
+                <li>
+                  <svg class="p5-check" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                  <span>PostgreSQL Production Profile Support</span>
+                </li>
+                <li>
+                  <svg class="p5-check" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                  <span>Date-Filtered Sales and Invoice Archive</span>
+                </li>
+                <li>
+                  <svg class="p5-check" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                  <span>Priority Setup and Catalog Onboarding</span>
+                </li>
+              </ul>
+
+              <button type="button" class="btn-secondary btn-full p5-cta select-plan-btn" data-tier="Wholesale &amp; Bulk">
+                Select Wholesale &amp; Bulk
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="trust-strip">
+          <span>3-day free trial with card setup</span>
+          <span>|</span>
+          <span>Auto-bills after Day 3, cancel anytime</span>
+          <span>|</span>
+          <span>Runs in standard desktop and mobile browsers</span>
+          <span>|</span>
+          <span>Export data to CSV anytime</span>
+        </div>
+      </section>
+
+      <!-- Connect With Us Section -->
+      <section class="landing-section" id="connect-section">
+        <div class="section-heading">
+          <span class="section-eyebrow" data-reveal>CONNECT WITH US</span>
+          <h2 data-reveal style="--rd: 80ms">Reach Support &amp; Follow StockPulse</h2>
+          <p data-reveal style="--rd: 160ms">Email us directly on Gmail, message our team on WhatsApp, or follow StockPulse on X, Instagram, LinkedIn, and YouTube.</p>
+        </div>
+
+        <div class="connect-picker-wrap" data-reveal style="--rd: 200ms">
+          <div id="landingPlatformPickerMount"></div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-footer landing-footer">
+      <div class="site-footer-inner">
+        <span>StockPulse Inventory and POS &bull; Custom domain deployment ready</span>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms and Conditions</a>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Main Application Shell -->
+  <div class="app-layout hidden" id="appShell">
+    <div class="sidebar-backdrop hidden" id="sidebarBackdrop"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+          <line x1="12" y1="22.08" x2="12" y2="12"/>
+        </svg>
+        <div>
+          <span class="brand-name" id="sidebarShopName">StockPulse</span>
+          <span class="brand-sub" id="sidebarPlanTag">Inventory &amp; POS</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="products">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span>Products</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="pos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 3h2l.4 2M7 13h10l4-8H5.4"/>
+            <circle cx="9" cy="19" r="1"/>
+            <circle cx="17" cy="19" r="1"/>
+          </svg>
+          <span>POS Billing</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="sales">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <span>Sales History</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="inventory">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          <span>Inventory Audit</span>
+          <span class="nav-badge hidden" id="lowStockNavBadge">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="restock-cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span>Restock Cart</span>
+          <span class="nav-badge rc-nav-badge hidden" id="restockCartNavBadge">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          <span>Reports</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-plan-card hidden" id="sidebarPlanCard">
+          <div class="sidebar-plan-head">
+            <strong id="sidebarPlanLabel">3-Day Free Trial</strong>
+            <span class="badge badge-info" id="sidebarPlanBadge">ACTIVE</span>
+          </div>
+          <p class="sidebar-plan-note" id="sidebarPlanNote">Auto-bills after Day 3. Cancel anytime before payment.</p>
+          <div class="sidebar-countdown hidden" id="sidebarPlanCountdown"></div>
+          <div class="sidebar-plan-actions">
+            <button type="button" class="btn-secondary btn-sm" id="upgradePlanBtn">Upgrade Plan</button>
+            <button type="button" class="btn-ghost btn-sm danger-text" id="cancelTrialBtn">Cancel Plan</button>
+          </div>
+        </div>
+        <div class="user-card">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-meta">
+            <strong id="userFullName">Administrator</strong>
+            <span id="userRole">ADMIN</span>
+          </div>
+        </div>
+        <button type="button" class="btn-ghost btn-full" id="openConnectModalBtn">Connect With Us</button>
+        <button type="button" class="btn-ghost btn-full" id="logoutBtn">Sign Out</button>
+        <div class="sidebar-legal">
+          <a href="privacy.html">Privacy</a>
+          <span>|</span>
+          <a href="terms.html">Terms</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <div class="app-halftone-layer" id="appHalftoneMount" aria-hidden="true"></div>
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <p class="page-subtitle" id="pageSubtitle">Overview of stock levels, revenue, and alerts</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="badge badge-neutral" id="apiStatusPill">API: Checking</span>
+          <button class="btn-secondary" id="refreshAllBtn" type="button">Refresh</button>
+          <button class="btn-primary" id="quickPosBtn" type="button">+ New Sale</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- DASHBOARD VIEW -->
+        <section class="view-section active" id="view-dashboard">
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">Active Products</span>
+              <strong class="kpi-value" id="kpiTotalProducts">0</strong>
+              <span class="kpi-note" id="kpiTotalUnits">0 units in stock</span>
+            </article>
+            <article class="kpi-card kpi-warn">
+              <span class="kpi-label">Low Stock Alerts</span>
+              <strong class="kpi-value" id="kpiLowStock">0</strong>
+              <span class="kpi-note">Items at or below threshold</span>
+            </article>
+            <article class="kpi-card" id="dashKpiRevCard">
+              <span class="kpi-label">Today's Revenue</span>
+              <strong class="kpi-value" id="kpiTodayRevenue">&#8377;0.00</strong>
+              <span class="kpi-note" id="kpiTodayTx">0 transactions today</span>
+            </article>
+            <article class="kpi-card" id="dashKpiValCard">
+              <span class="kpi-label">Inventory Valuation</span>
+              <strong class="kpi-value" id="kpiValuation">&#8377;0.00</strong>
+              <span class="kpi-note" id="kpiTotalRevenue">Total sales: &#8377;0.00</span>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel trial-lockable-panel" id="dashDailyChartPanel">
+              <div class="panel-header">
+                <h2>Sales Activity Terrain (20 Weeks)</h2>
+                <span class="panel-meta">Drag to tilt or toggle Flat / Terrain</span>
+              </div>
+              <div id="dashDailyTerrainMount"></div>
+              <div class="trial-lock-overlay hidden" id="dashDailyLockOverlay">
+                <strong>Paid Plan Analytics</strong>
+                <span>Upgrade from 3-Day Free Trial to unlock daily revenue charts.</span>
+                <button type="button" class="btn-primary btn-sm" data-upgrade-trigger>Unlock Full Analytics</button>
+              </div>
+            </article>
+
+            <article class="panel trial-lockable-panel" id="dashCategoryBarsPanel">
+              <div class="panel-header">
+                <h2>Stock Value by Category</h2>
+                <span class="panel-meta">Valuation vs category target</span>
+              </div>
+              <div class="bullet-mount" id="dashCategoryBars"></div>
+              <div class="trial-lock-overlay hidden" id="dashCatLockOverlay">
+                <strong>Paid Plan Analytics</strong>
+                <span>Upgrade to view full category stock valuation charts.</span>
+                <button type="button" class="btn-primary btn-sm" data-upgrade-trigger>Unlock Full Analytics</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <h2>Low Stock Watchlist</h2>
+                <div class="panel-header-actions">
+                  <button type="button" class="btn-secondary btn-sm hidden" id="dashOrderSupplierBtn">Order from Supplier</button>
+                  <button type="button" class="link-btn" data-jump="inventory">View Audit</button>
+                </div>
+              </div>
+              <div class="low-stock-ask-banner hidden" id="dashLowStockAskBanner">
+                <div>
+                  <strong id="dashLowStockAskTitle">Low Stock Needs Resupply</strong>
+                  <span id="dashLowStockAskDesc">Send the needed stock quantities to your supplier, update inventory, and print the restock bill.</span>
+                </div>
+                <button type="button" class="btn-primary btn-sm" id="dashBannerOrderBtn">Ask Owner / Reorder Now</button>
+              </div>
+              <div class="bullet-mount" id="dashLowStockBulletMount"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h2>Recent Invoices</h2>
+                <div class="panel-header-actions">
+                  <span class="panel-meta">Vs shop average bill</span>
+                  <button type="button" class="link-btn" data-jump="sales">All Sales</button>
+                </div>
+              </div>
+              <div class="bullet-mount" id="dashRecentSalesBulletMount"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- PRODUCTS & CATEGORIES VIEW -->
+        <section class="view-section" id="view-products">
+          <div class="subtabs">
+            <button type="button" class="subtab active" data-subtab="catalog">Product Catalog</button>
+            <button type="button" class="subtab" data-subtab="categories">Categories</button>
+          </div>
+
+          <div id="subtab-catalog">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <input type="search" id="productSearchInput" placeholder="Search SKU, name, or category...">
+                <select id="productCategoryFilter">
+                  <option value="">All Categories</option>
+                </select>
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="lowStockFilter">
+                  <span>Low stock only</span>
+                </label>
+              </div>
+              <div class="toolbar-actions">
+                <button type="button" class="btn-secondary" id="exportProductsCsvBtn">Export CSV</button>
+                <button type="button" class="btn-primary" id="addProductBtn">+ Add Product</button>
+              </div>
+            </div>
+
+            <article class="panel">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>SKU</th>
+                      <th>Product</th>
+                      <th>Category</th>
+                      <th>Price</th>
+                      <th>Cost</th>
+                      <th>Stock</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="productsTableBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <div id="subtab-categories" class="hidden">
+            <div class="toolbar">
+              <p class="toolbar-hint">Organize products into clean categories for filtering and valuation.</p>
+              <button type="button" class="btn-primary" id="addCategoryBtn">+ Add Category</button>
+            </div>
+
+            <article class="panel">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Description</th>
+                      <th>Active Products</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="categoriesTableBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- POS BILLING VIEW -->
+        <section class="view-section" id="view-pos">
+          <div class="pos-layout">
+            <div class="pos-catalog">
+              <div class="toolbar compact">
+                <input type="search" id="posSearchInput" placeholder="Search product by name or SKU...">
+                <select id="posCategoryFilter">
+                  <option value="">All Categories</option>
+                </select>
+              </div>
+              <div class="pos-grid" id="posProductGrid"></div>
+            </div>
+
+            <aside class="panel pos-cart">
+              <div class="panel-header">
+                <h2>Current Bill</h2>
+                <button type="button" class="link-btn danger-text" id="clearCartBtn">Clear</button>
+              </div>
+
+              <div class="cart-items" id="posCartItems">
+                <p class="empty-state">Select products from the catalog to start billing.</p>
+              </div>
+
+              <form id="posCheckoutForm" class="pos-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="posCustomerName">Customer Name</label>
+                    <input type="text" id="posCustomerName" placeholder="Walk-in Customer">
+                  </div>
+                  <div class="form-group">
+                    <label for="posCustomerPhone">Phone</label>
+                    <input type="text" id="posCustomerPhone" placeholder="Optional">
+                  </div>
+                </div>
+
+                <div class="pos-location-bar">
+                  <div class="pos-location-meta">
+                    <span class="pos-loc-label">Pickup / Delivery Point</span>
+                    <strong id="posLocationStatus">Counter Pickup (Store)</strong>
+                  </div>
+                  <button type="button" class="btn-secondary btn-sm" id="openPosLocationBtn">Pick on Map</button>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="posPaymentMethod">Payment</label>
+                    <select id="posPaymentMethod">
+                      <option value="CASH">Cash</option>
+                      <option value="UPI">UPI</option>
+                      <option value="CARD">Card</option>
+                      <option value="BANK_TRANSFER">Bank Transfer</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="posPaymentCurrency">Customer Currency</label>
+                    <select id="posPaymentCurrency">
+                      <option value="INR">INR (&#8377;)</option>
+                      <option value="USD">USD ($)</option>
+                      <option value="EUR">EUR (&euro;)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="posDiscount">Discount (&#8377;)</label>
+                    <input type="number" id="posDiscount" min="0" step="0.01" value="0">
+                  </div>
+                  <div class="form-group">
+                    <label for="posTaxPercent">Tax (%)</label>
+                    <input type="number" id="posTaxPercent" min="0" step="0.01" value="0">
+                  </div>
+                </div>
+
+                <div class="cart-totals">
+                  <div><span>Subtotal</span><strong id="posSubtotal">&#8377;0.00</strong></div>
+                  <div><span>Discount</span><span id="posDiscountDisplay">- &#8377;0.00</span></div>
+                  <div><span>Tax</span><span id="posTaxDisplay">&#8377;0.00</span></div>
+                  <div class="grand-total"><span>Total Payable</span><strong id="posGrandTotal">&#8377;0.00</strong></div>
+                </div>
+
+                <button type="submit" class="btn-primary btn-full" id="completeSaleBtn">Complete Sale &amp; Print Invoice</button>
+              </form>
+            </aside>
+          </div>
+        </section>
+
+        <!-- SALES HISTORY VIEW -->
+        <section class="view-section" id="view-sales">
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <label class="inline-field">
+                <span>From</span>
+                <input type="date" id="salesFromDate">
+              </label>
+              <label class="inline-field">
+                <span>To</span>
+                <input type="date" id="salesToDate">
+              </label>
+              <button type="button" class="btn-secondary" id="filterSalesBtn">Filter</button>
+              <button type="button" class="btn-ghost-dark" id="resetSalesFilterBtn">Reset</button>
+            </div>
+            <button type="button" class="btn-secondary" id="exportSalesCsvBtn">Export Sales CSV</button>
+          </div>
+
+          <article class="panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Invoice #</th>
+                    <th>Date &amp; Time</th>
+                    <th>Customer</th>
+                    <th>Payment</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Cashier</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="salesHistoryBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- INVENTORY AUDIT VIEW -->
+        <section class="view-section" id="view-inventory">
+          <div class="toolbar">
+            <p class="toolbar-hint">Track every stock movement and adjust inventory levels with an audit trail.</p>
+            <button type="button" class="btn-primary" id="openAdjustModalBtn">+ Adjust Stock</button>
+          </div>
+
+          <article class="panel">
+            <div class="panel-header">
+              <h2>Low Stock Products</h2>
+              <div class="panel-header-actions">
+                <button type="button" class="btn-primary btn-sm hidden" id="invOrderSupplierBtn">Order Needed Stock from Supplier</button>
+                <span class="badge badge-warn" id="lowStockPanelCount">0</span>
+              </div>
+            </div>
+              <div class="bullet-mount inv-bullet-strip" id="invLowStockBulletMount"></div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>SKU</th>
+                      <th>Product</th>
+                      <th>Category</th>
+                      <th>Current Qty</th>
+                      <th>Threshold</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inventoryLowStockBody"></tbody>
+                </table>
+              </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <h2>Recent Stock Movements (Last 50)</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Product</th>
+                    <th>Type</th>
+                    <th>Change</th>
+                    <th>Prev &rarr; New</th>
+                    <th>Reason</th>
+                    <th>Ref</th>
+                    <th>By</th>
+                  </tr>
+                </thead>
+                <tbody id="movementsTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- RESTOCK CART VIEW (Flipkart/Amazon-Style Supplier Ordering) -->
+        <section class="view-section" id="view-restock-cart">
+          <div class="pos-layout">
+            <div class="panel pos-catalog">
+              <div class="panel-header">
+                <div>
+                  <h2>Catalog &amp; Add Product to Stock</h2>
+                  <span class="panel-meta">Low-stock SKUs auto-sync to your Vendor Cart. Add extra SKUs or create new stock items below.</span>
+                </div>
+                <button type="button" class="btn-primary btn-sm" id="rcCreateProductBtn">+ Add Product to Stock</button>
+              </div>
+              <div class="pos-filters rc-filters">
+                <input type="search" id="rcProductSearch" placeholder="Search SKU or product name to add...">
+                <select id="rcCategoryFilter">
+                  <option value="">All Categories</option>
+                </select>
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="rcLowOnlyFilter">
+                  <span>Low stock only</span>
+                </label>
+              </div>
+              <div class="pos-grid" id="rcProductGrid"></div>
+            </div>
+
+            <aside class="panel pos-cart rc-cart-panel">
+              <div class="panel-header">
+                <div class="rc-cart-head-left">
+                  <h2>Vendor Restock Cart</h2>
+                  <span class="badge badge-info" id="rcCartItemCountBadge">0 items</span>
+                </div>
+                <div class="panel-header-actions">
+                  <button type="button" class="btn-secondary btn-sm" id="rcSyncLowStockBtn">Sync Low Stock</button>
+                  <button type="button" class="link-btn danger-text" id="rcClearCartBtn">Clear</button>
+                </div>
+              </div>
+
+              <div class="rc-auto-banner" id="rcAutoBanner">
+                Low-stock items are automatically queued here with suggested reorder quantities.
+              </div>
+
+              <div class="cart-items rc-cart-list" id="rcCartList">
+                <p class="empty-state">No restock items queued. Click Add to Cart on any product or click Sync Low Stock.</p>
+              </div>
+
+              <form id="rcVendorForm" class="pos-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="rcSupplierName">Vendor / Supplier Name *</label>
+                    <input type="text" id="rcSupplierName" required placeholder="e.g. Metro Wholesale Distributors">
+                  </div>
+                  <div class="form-group">
+                    <label for="rcSupplierPhone">Phone / WhatsApp</label>
+                    <input type="text" id="rcSupplierPhone" placeholder="+91 98200 11223">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="rcSupplierEmail">Vendor Email / Gmail</label>
+                    <input type="email" id="rcSupplierEmail" placeholder="supplier@gmail.com">
+                  </div>
+                  <div class="form-group">
+                    <label for="rcSendVia">Send Order Via</label>
+                    <select id="rcSendVia">
+                      <option value="GMAIL">Gmail / Email</option>
+                      <option value="WHATSAPP">WhatsApp</option>
+                      <option value="DIRECT">Direct Record &amp; Print Bill</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="cart-totals">
+                  <div><span>SKUs in Cart</span><strong id="rcSummarySkus">0</strong></div>
+                  <div><span>Total Units to Order</span><strong id="rcSummaryUnits">0</strong></div>
+                  <div class="grand-total"><span>Estimated Purchase Bill</span><strong id="rcSummaryTotal">&#8377;0.00</strong></div>
+                </div>
+
+                <p class="form-error hidden" id="rcFormError"></p>
+
+                <button type="submit" class="btn-primary btn-full" id="rcPlaceOrderBtn">Place Order &amp; Send to Vendor</button>
+              </form>
+            </aside>
+          </div>
+        </section>
+
+        <!-- REPORTS VIEW -->
+        <section class="view-section" id="view-reports">
+          <div class="reports-trial-banner hidden" id="reportsTrialBanner">
+            <div>
+              <strong>3-Day Free Trial Preview</strong>
+              <span id="reportsTrialBannerNote">Showing the first 2 rows of each breakdown. Remaining rows, valuation metrics, and the Daily Sales Calendar are blurred until you upgrade to a Paid Plan.</span>
+            </div>
+            <div class="reports-trial-banner-actions">
+              <button type="button" class="btn-primary btn-sm" data-upgrade-trigger>Upgrade Now</button>
+              <button type="button" class="btn-secondary btn-sm" id="reportsCancelTrialBtn">Cancel Plan Before Payment</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">Total Revenue</span>
+              <strong class="kpi-value" id="repTotalRevenue">&#8377;0.00</strong>
+              <span class="kpi-note" id="repTotalTx">0 total invoices</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Today's Revenue</span>
+              <strong class="kpi-value" id="repTodayRevenue">&#8377;0.00</strong>
+              <span class="kpi-note" id="repTodayTx">0 invoices today</span>
+            </article>
+            <article class="kpi-card" id="repValuationCard">
+              <span class="kpi-label">Stock Valuation</span>
+              <strong class="kpi-value" id="repValuation">&#8377;0.00</strong>
+              <span class="kpi-note" id="repUnits">0 units across catalog</span>
+            </article>
+            <article class="kpi-card" id="repLowStockCard">
+              <span class="kpi-label">Low Stock Items</span>
+              <strong class="kpi-value" id="repLowStock">0</strong>
+              <span class="kpi-note">Needs reorder attention</span>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel trial-lockable-panel" id="repDonutPanel">
+              <div class="panel-header">
+                <h2>Valuation &amp; Sales Donut</h2>
+                <span class="panel-meta">Live center total</span>
+              </div>
+              <div id="reportsDonutMount"></div>
+              <div class="trial-lock-overlay hidden" id="repDonutLockOverlay">
+                <strong>Paid Plan Analytics</strong>
+                <span>Upgrade from 3-Day Trial to inspect category valuation and payment splits in the interactive donut chart.</span>
+                <button type="button" class="btn-primary btn-sm" data-upgrade-trigger>Upgrade to Unlock</button>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h2>Top Selling Products</h2>
+                <span class="panel-meta">By total revenue</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>Units Sold</th>
+                      <th>Revenue</th>
+                    </tr>
+                  </thead>
+                  <tbody id="topProductsBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <h2>Monthly Sales Summary</h2>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Month</th>
+                      <th>Transactions</th>
+                      <th>Revenue</th>
+                    </tr>
+                  </thead>
+                  <tbody id="monthlySalesBody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h2>Category Breakdown</h2>
+                <span class="panel-meta">Valuation vs target</span>
+              </div>
+              <div class="bullet-mount rep-bullet-strip" id="repCategoryBulletMount"></div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>Products</th>
+                      <th>Total Units</th>
+                      <th>Stock Value</th>
+                    </tr>
+                  </thead>
+                  <tbody id="categoryReportBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel sp-calendar-panel trial-lockable-panel" id="repCalendarPanel">
+              <div id="salesStayPickerMount"></div>
+              <div class="trial-lock-overlay hidden" id="repCalendarLockOverlay">
+                <strong>Paid Plan Feature</strong>
+                <span>Upgrade from 3-Day Trial to explore daily sales history on the interactive calendar.</span>
+                <button type="button" class="btn-primary btn-sm" data-upgrade-trigger>Upgrade to Unlock</button>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h2>Daily Sales Breakdown</h2>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Transactions</th>
+                      <th>Revenue</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dailySalesBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="sp-hover-card hidden" id="globalHoverCard" aria-hidden="true">
+      <div class="at-hc-top">
+        <strong class="at-hc-date" id="ghcTitle"></strong>
+        <span class="at-hc-badge is-active" id="ghcBadge"></span>
+      </div>
+      <div class="at-hc-amount" id="ghcPrimary"></div>
+      <div class="at-hc-sub" id="ghcMeta"></div>
+      <div class="at-hc-sub sp-hc-extra" id="ghcExtra"></div>
+    </div>
+  </div>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="productModalTitle">Add Product</h2>
+        <button type="button" class="modal-close" data-close-modal="productModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="productForm" class="modal-form">
+        <input type="hidden" id="prodId">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prodSku">SKU *</label>
+            <input type="text" id="prodSku" maxlength="40" required placeholder="e.g. STN-105">
+          </div>
+          <div class="form-group">
+            <label for="prodCategory">Category *</label>
+            <select id="prodCategory" required></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="prodName">Product Name *</label>
+          <input type="text" id="prodName" maxlength="120" required placeholder="e.g. Wireless Keyboard">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prodPrice">Selling Price (&#8377;) *</label>
+            <input type="number" id="prodPrice" min="0.01" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label for="prodCostPrice">Cost Price (&#8377;)</label>
+            <input type="number" id="prodCostPrice" min="0" step="0.01" value="0">
+          </div>
+        </div>
+        <div class="form-row three-col">
+          <div class="form-group">
+            <label for="prodQuantity">Stock Qty *</label>
+            <input type="number" id="prodQuantity" min="0" step="1" required>
+          </div>
+          <div class="form-group">
+            <label for="prodThreshold">Low Threshold *</label>
+            <input type="number" id="prodThreshold" min="0" step="1" value="10" required>
+          </div>
+          <div class="form-group">
+            <label for="prodUnit">Unit</label>
+            <input type="text" id="prodUnit" maxlength="30" value="pcs" placeholder="pcs / box / kg">
+          </div>
+        </div>
+        <p class="form-hint hidden" id="prodQtyHint">Stock quantity on existing products is changed via Inventory Audit &rarr; Adjust Stock.</p>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close-modal="productModal">Cancel</button>
+          <button type="submit" class="btn-primary">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CATEGORY MODAL -->
+  <div class="modal-overlay hidden" id="categoryModal" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="categoryModalTitle">Add Category</h2>
+        <button type="button" class="modal-close" data-close-modal="categoryModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="categoryForm" class="modal-form">
+        <input type="hidden" id="catId">
+        <div class="form-group">
+          <label for="catName">Category Name *</label>
+          <input type="text" id="catName" maxlength="80" required placeholder="e.g. Hardware">
+        </div>
+        <div class="form-group">
+          <label for="catDescription">Description</label>
+          <textarea id="catDescription" maxlength="255" rows="3" placeholder="Optional description"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close-modal="categoryModal">Cancel</button>
+          <button type="submit" class="btn-primary">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- STOCK ADJUSTMENT MODAL -->
+  <div class="modal-overlay hidden" id="adjustModal" role="dialog" aria-modal="true" aria-labelledby="adjustModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="adjustModalTitle">Adjust Stock</h2>
+        <button type="button" class="modal-close" data-close-modal="adjustModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="adjustForm" class="modal-form">
+        <div class="form-group">
+          <label for="adjProduct">Product *</label>
+          <select id="adjProduct" required></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="adjType">Movement Type *</label>
+            <select id="adjType" required>
+              <option value="STOCK_IN">Stock In (+ Add)</option>
+              <option value="STOCK_OUT">Stock Out (- Remove)</option>
+              <option value="ADJUSTMENT">Set Exact Count</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="adjQuantity">Quantity *</label>
+            <input type="number" id="adjQuantity" min="1" step="1" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="adjReason">Reason</label>
+          <input type="text" id="adjReason" maxlength="255" placeholder="e.g. Supplier delivery / Damaged items">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close-modal="adjustModal">Cancel</button>
+          <button type="submit" class="btn-primary">Apply Adjustment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- INVOICE / THERMAL RECEIPT PRINTER MODAL -->
+  <div class="modal-overlay hidden" id="invoiceModal" role="dialog" aria-modal="true" aria-labelledby="invoiceModalTitle">
+    <div class="modal-card invoice-modal-card">
+      <div class="modal-header no-print">
+        <h2 id="invoiceModalTitle">Bill Receipt Printer</h2>
+        <button type="button" class="modal-close" data-close-modal="invoiceModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="invoice-sheet" id="invoiceSheet"></div>
+      <div class="modal-footer no-print">
+        <button type="button" class="btn-secondary" data-close-modal="invoiceModal">Close</button>
+        <button type="button" class="btn-secondary" id="reprintReceiptBtn">Reprint Feed</button>
+        <button type="button" class="btn-secondary" id="tearReceiptBtn">Tear Off Receipt</button>
+        <button type="button" class="btn-primary" id="printInvoiceBtn">Print</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAN PAYMENT FLICK CARD MODAL -->
+  <div class="modal-overlay hidden" id="planPaymentModal" role="dialog" aria-modal="true" aria-labelledby="planPaymentTitle">
+    <div class="modal-card payment-modal-card">
+      <div class="modal-header">
+        <h2 id="planPaymentTitle">Plan Checkout</h2>
+        <button type="button" class="modal-close" data-close-modal="planPaymentModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="payment-modal-body">
+        <div class="flick-stage">
+          <div id="planFlickCardMount"></div>
+        </div>
+        <div class="payment-modal-aside">
+          <span class="badge badge-info" id="modalPlanBadge">Selected Plan</span>
+          <h3 id="modalPlanHeading">Retail Store</h3>
+          <p class="payment-modal-desc" id="modalPlanDesc">
+            Drag, flick, or click the 3D pass card to flip over to the QR payment scanner.
+          </p>
+          <div class="payment-modal-actions">
+            <button type="button" class="btn-primary btn-full" id="flipToQrBtn">Flip Card to Show QR Scanner</button>
+
+            <div class="qr-verify-box" id="qrStatusBox">
+              <div class="qr-verify-head">
+                <span class="qr-verify-title">QR Settlement Status</span>
+                <span class="badge badge-warn" id="qrStatusBadge">NOT PAID</span>
+              </div>
+              <p class="qr-verify-msg" id="qrStatusMessage">
+                Scan the QR code and enter your 12-digit UPI UTR reference to confirm payment status.
+              </p>
+              <div class="qr-utr-row">
+                <input type="text" id="qrUtrInput" inputmode="numeric" maxlength="12" placeholder="12-digit UPI UTR reference">
+                <button type="button" class="btn-secondary btn-sm" id="checkQrStatusBtn">Check Status</button>
+              </div>
+              <div class="qr-verify-sub">
+                <button type="button" class="link-btn" id="simulateQrPaidBtn">Test Mode: Simulate QR Payment</button>
+              </div>
+            </div>
+
+            <div class="hidden" id="qrTransferWrap">
+              <div id="qrCurrencyTransferMount"></div>
+            </div>
+
+            <button type="button" class="btn-primary btn-full hidden" id="applyVerifiedQrBtn">
+              Continue with Verified Plan
+            </button>
+
+            <div class="payment-or-divider"><span>or choose another payment method</span></div>
+            <button type="button" class="btn-secondary btn-full" id="goToOtherPaymentBtn">
+              Pay with Card or Bank Transfer (IFSC)
+            </button>
+          </div>
+          <p class="payment-modal-note">
+            After completing QR or Card/IFSC payment, you will return to Shop Registration with your selected plan active.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOCATION PICKER MODAL -->
+  <div class="modal-overlay hidden" id="locationPickerModal" role="dialog" aria-modal="true" aria-labelledby="locationPickerTitle">
+    <div class="modal-card modal-sm location-modal-card">
+      <div class="modal-header">
+        <h2 id="locationPickerTitle">Select Location</h2>
+        <button type="button" class="modal-close" data-close-modal="locationPickerModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="location-modal-body">
+        <div id="locationPickerMount"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGOUT HELPFUL RATING MODAL -->
+  <div class="modal-overlay hidden" id="logoutFeedbackModal" role="dialog" aria-modal="true" aria-labelledby="logoutFeedbackTitle">
+    <div class="modal-card modal-sm hr-modal-card">
+      <div class="modal-header">
+        <h2 id="logoutFeedbackTitle">Before You Sign Out</h2>
+        <button type="button" class="modal-close" data-close-modal="logoutFeedbackModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="hr-modal-body">
+        <div id="helpfulRatingMount"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="logoutFeedbackModal">Stay Signed In</button>
+        <button type="button" class="btn-secondary" id="confirmDirectLogoutBtn">Skip and Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONNECT CHANNELS MODAL -->
+  <div class="modal-overlay hidden" id="connectModal" role="dialog" aria-modal="true" aria-labelledby="connectModalTitle">
+    <div class="modal-card pp-modal-card">
+      <div class="modal-header">
+        <h2 id="connectModalTitle">Connect With Us</h2>
+        <button type="button" class="modal-close" data-close-modal="connectModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="pp-modal-body">
+        <div id="modalPlatformPickerMount"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POS PAYMENT TRANSFER PROGRESS MODAL -->
+  <div class="modal-overlay hidden" id="posTransferModal" role="dialog" aria-modal="true" aria-labelledby="posTransferTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="posTransferTitle">Payment Settlement</h2>
+        <button type="button" class="modal-close" data-close-modal="posTransferModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="ct-modal-body">
+        <div id="posCurrencyTransferMount"></div>
+        <div class="ct-modal-actions">
+          <button type="button" class="btn-secondary hidden" id="posTransferProceedBtn">Open Thermal Receipt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPPLIER RESTOCK ORDER MODAL -->
+  <div class="modal-overlay hidden" id="supplierRestockModal" role="dialog" aria-modal="true" aria-labelledby="supplierRestockTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2 id="supplierRestockTitle">Low Stock Detected - Order from Supplier</h2>
+        <button type="button" class="modal-close" data-close-modal="supplierRestockModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="supplierRestockForm" class="modal-form">
+        <p class="toolbar-hint" id="restockPromptSub">
+          Review low-stock items, choose the quantities you need, send the request to your supplier via Gmail or WhatsApp, add the stock to inventory, and print the purchase bill.
+        </p>
+
+        <div class="form-row three-col">
+          <div class="form-group">
+            <label for="restockSupName">Supplier / Retailer Name *</label>
+            <input type="text" id="restockSupName" maxlength="120" required placeholder="e.g. Metro Wholesale Distributors">
+          </div>
+          <div class="form-group">
+            <label for="restockSupPhone">Supplier Phone / WhatsApp</label>
+            <input type="text" id="restockSupPhone" maxlength="30" placeholder="+91 98765 43210">
+          </div>
+          <div class="form-group">
+            <label for="restockSupEmail">Supplier Gmail</label>
+            <input type="email" id="restockSupEmail" maxlength="120" placeholder="orders@supplier.com">
+          </div>
+        </div>
+
+        <div class="table-wrap restock-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Include</th>
+                <th>Product (SKU)</th>
+                <th>In Stock / Min</th>
+                <th>Needed Qty</th>
+                <th>Cost / Unit</th>
+                <th>Line Cost</th>
+              </tr>
+            </thead>
+            <tbody id="restockItemsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="restock-summary-bar">
+          <div class="form-group restock-channel-field">
+            <label for="restockSendVia">Send Order To Supplier Via</label>
+            <select id="restockSendVia">
+              <option value="GMAIL">Send via Gmail + Add Stock + Print Bill</option>
+              <option value="WHATSAPP">Send via WhatsApp + Add Stock + Print Bill</option>
+              <option value="DIRECT">Add Stock + Print Purchase Bill Only</option>
+            </select>
+          </div>
+          <div class="restock-total-readout">
+            <span>Estimated Purchase Bill</span>
+            <strong id="restockOrderTotal">&#8377;0.00</strong>
+          </div>
+        </div>
+
+        <p class="form-error hidden" id="restockFormError"></p>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close-modal="supplierRestockModal">Not Now</button>
+          <button type="submit" class="btn-primary" id="submitRestockOrderBtn">Send to Supplier, Add Stock &amp; Print Bill</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <section class="radar-status-overlay hidden" id="radarStatusOverlay" aria-live="polite">
+    <div id="radarStatusMount"></div>
+  </section>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/flick-card.js?v=20261202s"></script>
+  <script src="js/receipt-printer.js?v=20261202s"></script>
+  <script src="js/location-picker.js?v=20261202s"></script>
+  <script src="js/helpful-rating.js?v=20261202s"></script>
+  <script src="js/platform-picker.js?v=20261202s"></script>
+  <script src="js/stay-picker.js?v=20261202s"></script>
+  <script src="js/currency-transfer.js?v=20261202s"></script>
+  <script src="js/card-field.js?v=20261202s"></script>
+  <script src="js/activity-terrain.js?v=20261202s"></script>
+  <script src="js/donut-chart.js?v=20261202s"></script>
+  <script src="js/bullet-chart.js?v=20261204c"></script>
+  <script src="js/radar-404.js?v=20261204g"></script>
+  <script src="js/notifications-stack.js?v=20261204e"></script>
+  <script src="js/halftone-bg.js?v=20261202s"></script>
+  <script type="module" src="js/planet.js?v=20261204b"></script>
+  <script src="js/app.js?v=20261214a"></script>
+</body>
+</html>

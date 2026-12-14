@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout and Bank Payment | StockPulse</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261204e">
+</head>
+<body class="legal-body payment-page-body">
+  <header class="legal-header">
+    <div class="legal-header-inner">
+      <a href="index.html#pricing-section" class="landing-brand legal-brand-link">
+        <div class="auth-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <div>
+          <strong>StockPulse</strong>
+          <span>Plan Checkout</span>
+        </div>
+      </a>
+      <nav class="legal-nav" aria-label="Payment navigation">
+        <a href="index.html#pricing-section">Back to Pricing</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms and Conditions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="payment-main">
+    <div class="payment-grid">
+      <aside class="panel payment-summary-card">
+        <span class="badge badge-info" id="paySummaryBadge">Selected Subscription</span>
+        <h1 id="payTierName">Retail Store</h1>
+        <p class="payment-cycle-text" id="payCycleText">Yearly Billing</p>
+
+        <div class="payment-cycle-switch hidden" id="payRenewCycleSwitch" role="group" aria-label="Select renewal plan">
+          <button type="button" class="payment-method-tab" data-renew-cycle="MONTHLY">Monthly (&#8377;399 / 30d)</button>
+          <button type="button" class="payment-method-tab active" data-renew-cycle="YEARLY">Yearly (&#8377;2,999 / 365d)</button>
+        </div>
+
+        <div class="payment-amount-box">
+          <span>Payable Amount</span>
+          <strong id="payAmountDisplay">&#8377;2,999</strong>
+        </div>
+
+        <ul class="payment-summary-list" id="paySummaryList">
+          <li>Paid plan unlocks all charts, full reports, and Stock Calendar immediately</li>
+          <li>Instant redirect back to shop registration on confirmation</li>
+          <li>Receipt reference attached to your registration session</li>
+        </ul>
+
+        <a href="index.html#pricing-section" class="btn-secondary btn-full payment-back-link" id="payBackLink">Change Plan or Use QR Scanner</a>
+      </aside>
+
+      <section class="panel payment-form-card">
+        <div id="paymentEntryState">
+          <div class="payment-card-head">
+            <h2>Card and Bank IFSC Payment</h2>
+            <p>Enter your card or bank transfer details with your IFSC code to complete checkout.</p>
+          </div>
+
+          <div class="payment-method-tabs" role="tablist">
+            <button type="button" class="payment-method-tab active" data-pay-tab="CARD">Debit / Credit Card</button>
+            <button type="button" class="payment-method-tab" data-pay-tab="BANK">Bank Transfer (IFSC)</button>
+          </div>
+
+          <form id="gatewayForm" class="payment-gateway-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="gwHolderName">Account / Card Holder Name *</label>
+                <input type="text" id="gwHolderName" maxlength="100" required placeholder="e.g. Akshay Sharma">
+              </div>
+              <div class="form-group">
+                <label for="gwCurrency">Sending Currency</label>
+                <select id="gwCurrency">
+                  <option value="INR">INR (&#8377;) - Domestic</option>
+                  <option value="USD">USD ($) - International</option>
+                  <option value="EUR">EUR (&euro;) - Euro</option>
+                  <option value="GBP">GBP (&pound;) - Pound</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="cardFieldsGroup">
+              <div id="cardFieldMount"></div>
+            </div>
+
+            <div id="bankFieldsGroup" class="hidden">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="gwBankName">Bank Name *</label>
+                  <input type="text" id="gwBankName" maxlength="80" placeholder="e.g. State Bank of India">
+                </div>
+                <div class="form-group">
+                  <label for="gwAccountNumber">Bank Account Number *</label>
+                  <input type="text" id="gwAccountNumber" inputmode="numeric" maxlength="20" placeholder="Enter account number">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="gwIfsc">Bank IFSC Code (11 characters) *</label>
+                <input type="text" id="gwIfsc" maxlength="11" required placeholder="e.g. SBIN0001234" style="text-transform: uppercase;">
+              </div>
+              <div class="form-group">
+                <label for="gwBranch">Branch / City (Optional)</label>
+                <input type="text" id="gwBranch" maxlength="80" placeholder="e.g. MG Road Branch">
+              </div>
+            </div>
+
+            <p class="form-error hidden" id="gwError"></p>
+
+            <button type="submit" class="btn-primary btn-full" id="gwSubmitBtn">Pay &#8377;2,999.00</button>
+          </form>
+        </div>
+
+        <div id="paymentSuccessState" class="payment-success-box hidden">
+          <span class="badge badge-info" id="gwTransferBadge">Transfer In Progress</span>
+          <h2 id="gwTransferHeading">Processing Settlement</h2>
+          <p id="gwSuccessDesc">Follow each verification stage live until the settlement arrives.</p>
+          <div id="currencyTransferMount"></div>
+          <div class="payment-txn-box hidden" id="gwCompletedTxnRow">
+            <span>Transaction Reference</span>
+            <strong id="gwTxnCode">TXN-000000</strong>
+          </div>
+          <a href="index.html#authCard" class="btn-primary btn-full hidden" id="gwReturnLink">Continue to Shop Registration</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>StockPulse Inventory and POS</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms and Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/card-field.js?v=20261202h"></script>
+  <script src="js/currency-transfer.js?v=20261202h"></script>
+  <script>
+    (function () {
+      const FX_TO_INR = {
+        INR: { symbol: "\u20B9", inrPerUnit: 1, locale: "en-IN" },
+        USD: { symbol: "$", inrPerUnit: 84.5, locale: "en-US" },
+        EUR: { symbol: "\u20AC", inrPerUnit: 91.2, locale: "en-US" },
+        GBP: { symbol: "\u00A3", inrPerUnit: 107.1, locale: "en-GB" }
+      };
+
+      const TIER_PRICING = {
+        "Starter Shop": { MONTHLY: 299, YEARLY: 2249 },
+        "Retail Store": { MONTHLY: 399, YEARLY: 2999 },
+        "Wholesale & Bulk": { MONTHLY: 699, YEARLY: 5299 }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const isRenew = params.get("mode") === "renew";
+      const isExpired = params.get("expired") === "1";
+      const currentEndsAtParam = params.get("currentEndsAt") || "";
+      const tier = (params.get("tier") || "Retail Store").trim();
+      let cycle = (params.get("cycle") || "YEARLY").toUpperCase() === "MONTHLY" ? "MONTHLY" : "YEARLY";
+      let amount = Number(params.get("amount") || (TIER_PRICING[tier] ? TIER_PRICING[tier][cycle] : (cycle === "YEARLY" ? 2999 : 399)));
+      let moneyLabel = "\u20B9" + amount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      const currencySelect = document.getElementById("gwCurrency");
+      const submitBtn = document.getElementById("gwSubmitBtn");
+
+      function syncSummaryUI() {
+        moneyLabel = "\u20B9" + amount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById("payTierName").textContent = tier;
+        document.getElementById("payCycleText").textContent = cycle === "YEARLY" ? "Yearly Billing (+365 days)" : "Monthly Billing (+30 days)";
+        document.getElementById("payAmountDisplay").textContent = "\u20B9" + amount.toLocaleString("en-IN");
+        updatePayButtonLabel();
+      }
+
+      if (isRenew) {
+        document.getElementById("paySummaryBadge").textContent = isExpired ? "Plan Expired | Reactivate" : "Subscription Renewal";
+        document.getElementById("payRenewCycleSwitch").classList.remove("hidden");
+        const endDate = currentEndsAtParam ? new Date(currentEndsAtParam) : null;
+        const hasFutureEnd = endDate && !Number.isNaN(endDate.getTime()) && endDate.getTime() > Date.now();
+        const anchorMsg = hasFutureEnd
+          ? `Renewal days start counting from your current plan end date (${endDate.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}).`
+          : "Your new paid cycle activates immediately upon payment confirmation.";
+        document.getElementById("paySummaryList").innerHTML = `
+          <li>${anchorMsg}</li>
+          <li>Monthly adds 30 days and Yearly adds 365 days seamlessly</li>
+          <li>3-day free trial is only available for first-time registrations</li>
+        `;
+        document.getElementById("payBackLink").textContent = "Back to Workspace";
+        document.getElementById("payBackLink").href = "index.html";
+        document.getElementById("gwReturnLink").textContent = "Return to Workspace";
+
+        const tierRow = TIER_PRICING[tier] || TIER_PRICING["Retail Store"];
+        document.querySelectorAll("[data-renew-cycle]").forEach((btn) => {
+          const btnCycle = btn.dataset.renewCycle;
+          const btnPrice = tierRow[btnCycle] || (btnCycle === "YEARLY" ? 2999 : 399);
+          btn.textContent = btnCycle === "YEARLY"
+            ? `Yearly (\u20B9${btnPrice.toLocaleString("en-IN")} / 365d)`
+            : `Monthly (\u20B9${btnPrice.toLocaleString("en-IN")} / 30d)`;
+          btn.classList.toggle("active", btnCycle === cycle);
+          btn.addEventListener("click", () => {
+            cycle = btnCycle;
+            amount = tierRow[cycle] || (cycle === "YEARLY" ? 2999 : 399);
+            document.querySelectorAll("[data-renew-cycle]").forEach((b) => b.classList.toggle("active", b === btn));
+            syncSummaryUI();
+          });
+        });
+      }
+
+      function updatePayButtonLabel() {
+        const cur = currencySelect.value || "INR";
+        const fx = FX_TO_INR[cur] || FX_TO_INR.INR;
+        const sendAmount = cur === "INR" ? amount : Number((amount / fx.inrPerUnit).toFixed(2));
+        if (cur === "INR") {
+          submitBtn.textContent = `Pay ${moneyLabel}`;
+        } else {
+          submitBtn.textContent = `Pay ${fx.symbol}${sendAmount.toFixed(2)} (${moneyLabel})`;
+        }
+      }
+
+      currencySelect.addEventListener("change", updatePayButtonLabel);
+      syncSummaryUI();
+
+      let payMode = "CARD";
+      const cardGroup = document.getElementById("cardFieldsGroup");
+      const bankGroup = document.getElementById("bankFieldsGroup");
+      const errorEl = document.getElementById("gwError");
+
+      const cardField = window.StockPulseCardField.create(document.getElementById("cardFieldMount"), {
+        onChange: () => {
+          errorEl.classList.add("hidden");
+        }
+      });
+
+      document.querySelectorAll("[data-pay-tab]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          payMode = tab.dataset.payTab;
+          document.querySelectorAll("[data-pay-tab]").forEach((t) => t.classList.toggle("active", t === tab));
+          cardGroup.classList.toggle("hidden", payMode !== "CARD");
+          bankGroup.classList.toggle("hidden", payMode !== "BANK");
+          errorEl.classList.add("hidden");
+        });
+      });
+
+      let transferWidget = null;
+
+      document.getElementById("gatewayForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        errorEl.classList.add("hidden");
+
+        const holder = document.getElementById("gwHolderName").value.trim();
+        const ifsc = document.getElementById("gwIfsc").value.trim().toUpperCase();
+
+        if (!holder) {
+          errorEl.textContent = "Please enter the account or card holder name.";
+          errorEl.classList.remove("hidden");
+          return;
+        }
+
+        let cardDetails = null;
+        let sourceBank = "Bank Account";
+        let sourceLast4 = "";
+
+        if (payMode === "CARD") {
+          if (!cardField.isReady()) {
+            errorEl.textContent = cardField.getError() || "Please enter complete valid card number, expiry, and CVC.";
+            errorEl.classList.remove("hidden");
+            return;
+          }
+          cardDetails = cardField.getDetails();
+          sourceBank = cardDetails.brand ? cardDetails.brand.toUpperCase() + " Card" : "Debit / Credit Card";
+          sourceLast4 = cardDetails.last4 || "4242";
+        } else {
+          const bankName = document.getElementById("gwBankName").value.trim();
+          const accNum = document.getElementById("gwAccountNumber").value.replace(/\D/g, "");
+          if (!bankName) {
+            errorEl.textContent = "Please enter your bank name.";
+            errorEl.classList.remove("hidden");
+            return;
+          }
+          if (accNum.length < 6) {
+            errorEl.textContent = "Please enter a valid bank account number.";
+            errorEl.classList.remove("hidden");
+            return;
+          }
+          sourceBank = bankName;
+          sourceLast4 = accNum.slice(-4);
+        }
+
+        if (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc)) {
+          errorEl.textContent = "Enter a valid 11-character IFSC code (for example, SBIN0001234).";
+          errorEl.classList.remove("hidden");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Initiating transfer...";
+
+        const selectedCur = currencySelect.value || "INR";
+        const fx = FX_TO_INR[selectedCur] || FX_TO_INR.INR;
+        const sendAmount = selectedCur === "INR" ? amount : Number((amount / fx.inrPerUnit).toFixed(2));
+        const rateFromTo = selectedCur === "INR" ? 1 : Number((amount / Math.max(sendAmount, 0.01)).toFixed(4));
+
+        const txnCode = "TXN-" + Date.now().toString().slice(-6);
+        const returnParams = new URLSearchParams({
+          paid: "1",
+          tier,
+          cycle,
+          amount: String(amount),
+          txn: txnCode,
+          method: payMode
+        });
+        if (isRenew) {
+          returnParams.set("renew", "1");
+        }
+        if (cardDetails && cardDetails.last4) {
+          returnParams.set("last4", cardDetails.last4);
+        }
+        const returnUrl = isRenew ? `index.html?${returnParams.toString()}` : `index.html?${returnParams.toString()}#authCard`;
+
+        document.getElementById("paymentEntryState").classList.add("hidden");
+        document.getElementById("paymentSuccessState").classList.remove("hidden");
+
+        const badgeEl = document.getElementById("gwTransferBadge");
+        const headingEl = document.getElementById("gwTransferHeading");
+        const descEl = document.getElementById("gwSuccessDesc");
+        const txnBox = document.getElementById("gwCompletedTxnRow");
+        const returnLink = document.getElementById("gwReturnLink");
+
+        badgeEl.className = "badge badge-info";
+        badgeEl.textContent = "Transfer In Progress";
+        headingEl.textContent = "Processing Settlement";
+        descEl.textContent = "Verifying authorization and settling funds into your StockPulse subscription account.";
+        txnBox.classList.add("hidden");
+        returnLink.classList.add("hidden");
+        document.getElementById("gwTxnCode").textContent = txnCode;
+        returnLink.href = returnUrl;
+
+        const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        const transferConfig = {
+          from: {
+            amount: sendAmount,
+            currency: selectedCur,
+            symbol: fx.symbol,
+            bank: sourceBank,
+            last4: sourceLast4,
+            name: holder
+          },
+          to: {
+            amount,
+            currency: "INR",
+            symbol: "\u20B9",
+            bank: `StockPulse Treasury (${ifsc.slice(0, 4)})`,
+            last4: ifsc.slice(-4),
+            name: `${tier} Subscription`
+          },
+          rate: rateFromTo,
+          txnId: txnCode,
+          timestamp: nowTime,
+          status: "processing",
+          autoComplete: true,
+          locale: "en-IN",
+          onComplete: () => {
+            badgeEl.className = "badge badge-success";
+            badgeEl.textContent = "Transaction Successful";
+            headingEl.textContent = "Payment Confirmed";
+            descEl.textContent = isRenew
+              ? "Your renewal payment arrived. Click below to update your subscription end date and return to StockPulse."
+              : "Your payment has arrived. Click below to finish registering your shop.";
+            txnBox.classList.remove("hidden");
+            returnLink.classList.remove("hidden");
+          }
+        };
+
+        if (transferWidget) {
+          transferWidget.restart(transferConfig);
+        } else {
+          transferWidget = window.StockPulseCurrencyTransfer.create(
+            document.getElementById("currencyTransferMount"),
+            transferConfig
+          );
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

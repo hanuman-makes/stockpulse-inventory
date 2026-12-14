@@ -1,0 +1,8 @@
+backend/target/
+backend/data/
+*.mv.db
+*.trace.db
+*.docx
+*.log
+.git/
+.env

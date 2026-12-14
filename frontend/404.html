@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 Not Found | StockPulse</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261204d">
+</head>
+<body class="r404-standalone-body">
+  <main class="r404-standalone-main">
+    <div id="standaloneRadar404Mount"></div>
+  </main>
+
+  <script src="js/radar-404.js?v=20261204d"></script>
+  <script>
+    (function () {
+      const mount = document.getElementById("standaloneRadar404Mount");
+      if (!mount || !window.StockPulseRadar404) return;
+      const params = new URLSearchParams(window.location.search);
+      const isDown = params.get("status") === "down";
+      window.StockPulseRadar404.create(mount, {
+        mode: isDown ? "down" : "404",
+        code: isDown ? "DOWN" : "404",
+        eyebrow: isDown ? "SERVICE UNREACHABLE | OFFLINE" : "SIGNAL LOST | 404",
+        title: isDown ? "Website Currently Unreachable" : "Destination Not Found on Radar",
+        description: isDown
+          ? "StockPulse could not connect to the backend server. Retry the connection or search available workspace destinations below."
+          : "The StockPulse page or route you requested does not exist. Search below to jump right back to your store.",
+        primaryLabel: isDown ? "Retry Connection" : "Return to StockPulse",
+        secondaryLabel: isDown ? "Go to Landing Page" : "",
+        onRetry: () => {
+          window.location.href = "index.html";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
